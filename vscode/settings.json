@@ -22,7 +22,6 @@
     "explorer.confirmDelete": false,
     "explorer.confirmDragAndDrop": false,
     "powershell.promptToUpdatePowerShell": false,
-    "window.confirmBeforeClose": "always",
     "remote.SSH.path": "C:\\Program Files\\OpenSSH\\ssh.exe",
     "remote.SSH.showLoginTerminal": true,
     "remote.SSH.connectTimeout": 60,
