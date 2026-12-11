@@ -39,7 +39,7 @@
       "D:\\Users\\Wolf\\Saved Games\\DCS\\Scripts\\Hooks"
     ]
   },
-  "model": "opus",
+  "model": "opus[1m]",
   "skillOverrides": {
     "gsd-add-tests": "off",
     "gsd-ai-integration-phase": "off",
@@ -459,41 +459,6 @@
     "data@synced": false
   },
   "effortLevel": "high",
-  "modelSettings": {
-    "claude-fable-5-1": {
-      "effortLevel": "medium",
-      "autoCompactWindow": "auto"
-    },
-    "claude-opus-5": {
-      "effortLevel": "medium",
-      "autoCompactWindow": "auto"
-    },
-    "claude-fable-5-2": {
-      "effortLevel": "medium",
-      "autoCompactWindow": "auto"
-    },
-    "claude-sonnet-5-5": {
-      "autoCompactWindow": "auto"
-    },
-    "claude-opus-5-5": {
-      "autoCompactWindow": "auto"
-    },
-    "claude-haiku-5-5": {
-      "autoCompactWindow": "auto"
-    },
-    "claude-sonnet-5": {
-      "autoCompactWindow": "auto"
-    },
-    "claude-fable-5": {
-      "autoCompactWindow": "auto"
-    },
-    "claude-opus-4-8": {
-      "autoCompactWindow": "auto"
-    },
-    "claude-opus-4-7": {
-      "autoCompactWindow": "auto"
-    }
-  },
   "autoCompactWindow": 200000,
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
@@ -535,6 +500,41 @@
       "**Org-specific CLIs**: gsd-tools (project workflow CLI, 11×); powershell/pwsh (Windows shell, frequent)",
       "Routine under D:\\Projects\\GTM-Strategy-Execution\\ prefix: GSD workflow commands (/gsd-quick, /gsd-debug, /gsd-execute-phase), document-version archiving to revised/<name>-vNN.md, analysis write-ups to data/analysis/, detached long-running jobs logging to D:\\Projects\\data\\*.log"
     ]
+  },
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "medium",
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "medium",
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": "auto"
+    }
   },
   "autoUpdates": true
 }
