@@ -1,12 +1,13 @@
-# WAS-Wolf-AI-Setup â€” whitelist. Everything in ~/.claude is ignored unless listed here.
+# WAT-Wolf-AI-Tools â€” whitelist. Everything in ~/.claude is ignored unless listed here.
 # Never add: .credentials.json, .claude.json, sessions/, projects/, cache/, state/, usage/, plugins/, skills/synced/, *.state.json
 /*
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/wat-sync.ps1
 !/was-sync.ps1
-!/was-install-task.ps1
-!/was-restart.ps1
+!/wat-install-task.ps1
+!/wat-restart.ps1
 !/models.json
 !/hub/
 /hub/data/
@@ -42,8 +43,8 @@
 /skills/gsd-quick/*
 !/skills/gsd-quick/SKILL.md
 # Shared multi-session tooling (generalized from GTM / SFL-Apex, 2026-11-28)
-!/was-lanes.ps1
-!/was-launch.ps1
+!/wat-lanes.ps1
+!/wat-launch.ps1
 !/hooks/usage-watch.js
 !/hooks/pace-check.js
 !/agents/supervisor.md
@@ -62,10 +63,10 @@
 !/skills/context-slim/
 !/agents/lane-manager.md
 
-# VS Code user settings (synced by was-sync.ps1 to %APPDATA%\Code\User; state file stays local)
+# VS Code user settings (synced by wat-sync.ps1 to %APPDATA%\Code\User; state file stays local)
 !/vscode/
-# New-repo installer for the per-project WAS tooling
-!/skills/was-init/
+# New-repo installer for the per-project WAT tooling
+!/skills/wat-init/
 # Central Projects Progress board (dashboard artifact fed by a snapshot script)
 !/progress-projects.json
 !/hooks/progress-snapshot.js
@@ -77,11 +78,11 @@
 !/hooks/answers-watch.js
 !/progress-page.ps1
 !/PLAN.md
-# This repo's own lane names (was-lanes.ps1)
+# This repo's own lane names (wat-lanes.ps1)
 !/.claude/
 /.claude/*
 !/.claude/lanes.json
-# WAS team lanes: briefs and handoffs travel with the repo (teams run on DCS4, Note5 is the interface)
+# WAT team lanes: briefs and handoffs travel with the repo (teams run on DCS4, Note5 is the interface)
 !/.planning/
 /.planning/*
 !/.planning/prompts/

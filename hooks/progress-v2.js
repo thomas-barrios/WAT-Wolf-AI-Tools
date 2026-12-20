@@ -1,4 +1,4 @@
-// Shared WAS copy. Projects Progress v2 (local): served by progress-serve.js at /v2, data at /api/v2.
+// Shared WAT copy. Projects Progress v2 (local): served by progress-serve.js at /v2, data at /api/v2.
 // enrich(cfg, data) adds, per project, what the v2 page needs on top of progress-snapshot.js collect():
 //   x.needs[]     every item under "## Needs the user" in .planning/prompts/SUPERVISOR-STATUS.md
 //   x.blockers[]  lanes whose state starts with blocked / waiting on, a non-empty "Blocker" column, PLAN.md steps marked blocked,

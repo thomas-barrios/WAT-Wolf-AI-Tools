@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Shared WAS copy. Writes the Projects Progress v2 board as ONE self-contained HTML file (data baked in, no server):
+// Shared WAT copy. Writes the Projects Progress v2 board as ONE self-contained HTML file (data baked in, no server):
 //   ~/.claude/state/progress.html   (open it in a browser; it reloads itself every 60 s and shows what the file holds)
 // Same data as /v2 of progress-serve.js: progress-snapshot.js collect() + progress-v2.js enrich(). No model, no upload.
 //   node ~/.claude/hooks/progress-page.js [--out <file>] [--config <file>] [--every <min>]
-//   Kept fresh by the scheduled task "WAS-Progress-Page" (pwsh -File ~/.claude/progress-page.ps1 -Install).
+//   Kept fresh by the scheduled task "WAT-Progress-Page" (pwsh -File ~/.claude/progress-page.ps1 -Install).
 // git fetch runs at most every 5 min (stamp next to the output), so repos worked on another PC show their upstream state.
 const fs = require('fs');
 const path = require('path');

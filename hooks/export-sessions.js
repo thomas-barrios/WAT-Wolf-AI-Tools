@@ -2,7 +2,7 @@
 // Export Claude Code session transcripts of this project to data/sessions/<user>/<YYYY-MM-DD-HH-MM>-<title>.md.
 // <user> = lowercased OS user name, so several people's exports can live in one repo.
 // Incremental: a session is rewritten only when its .jsonl is newer than the last export.
-// Shared WAS copy (from GTM / SFL-Apex scripts/export-sessions.js). Runs from the global Stop hook.
+// Shared WAT copy (from GTM / SFL-Apex scripts/export-sessions.js). Runs from the global Stop hook.
 //   node ~/.claude/hooks/export-sessions.js [--project <dir>] [--all]
 // Project = --project, else $CLAUDE_PROJECT_DIR, else the current directory.
 // Opt-in: does nothing unless <project>/data/sessions/ exists (create the folder to turn it on).

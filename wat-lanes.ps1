@@ -7,14 +7,14 @@ never mix up two projects' lanes. Briefs and handoffs keep the project-local <co
 Lanes already running (a claude.exe with --name <PRJ>-<lane>, or with the lane's session id, e.g. in VS Code)
 are skipped, so a lane never gets two clients.
 
-  pwsh -File ~/.claude/was-lanes.ps1                       # all lanes of the project in the current dir, one window each
-  pwsh -File ~/.claude/was-lanes.ps1 -Repo D:\Projects\X   # another project
-  pwsh -File ~/.claude/was-lanes.ps1 -Only bb,Diana        # some lanes (code, name, code-Name or PRJ-code-Name)
-  pwsh -File ~/.claude/was-lanes.ps1 -Exclude board,sup    # leave lanes out (e.g. the ones that live in VS Code)
-  pwsh -File ~/.claude/was-lanes.ps1 -Grid                 # ONE window named <PRJ>-Team (-Window to override),
+  pwsh -File ~/.claude/wat-lanes.ps1                       # all lanes of the project in the current dir, one window each
+  pwsh -File ~/.claude/wat-lanes.ps1 -Repo D:\Projects\X   # another project
+  pwsh -File ~/.claude/wat-lanes.ps1 -Only bb,Diana        # some lanes (code, name, code-Name or PRJ-code-Name)
+  pwsh -File ~/.claude/wat-lanes.ps1 -Exclude board,sup    # leave lanes out (e.g. the ones that live in VS Code)
+  pwsh -File ~/.claude/wat-lanes.ps1 -Grid                 # ONE window named <PRJ>-Team (-Window to override),
                                                            # lanes as evenly tiled panes (8 -> 4x2, 9 -> 3x3); if this
                                                            # project's lanes already run there, missing ones are added
-  pwsh -File ~/.claude/was-lanes.ps1 -Relayout             # one terminal for the whole team, equal panes: close this
+  pwsh -File ~/.claude/wat-lanes.ps1 -Relayout             # one terminal for the whole team, equal panes: close this
                                                            # project's running lanes, VS Code ones (owner) included,
                                                            # (all idle, else refuses; -Force cuts them off) and reopen
                                                            # them as an even -Grid, each resuming the same session.
@@ -22,11 +22,11 @@ are skipped, so a lane never gets two clients.
                                                            # -Only = which lanes reopen (-Only owner,supervisor shrinks the team).
 Grid order: owner, supervisor, then workers in lanes.json order; at most 5 columns, so a full team
 (owner + supervisor + 8 workers) is 2 rows of 5.
-  pwsh -File ~/.claude/was-lanes.ps1 -List                 # print lane -> session id, open nothing
-  pwsh -File ~/.claude/was-lanes.ps1 -List -All            # every registered project: lanes, running or not, repo
-  pwsh -File ~/.claude/was-lanes.ps1 -DryRun               # print what would open and the wt.exe command
-  pwsh -File ~/.claude/was-lanes.ps1 -Fresh -Only owner     # start from brief + handoff instead of resuming the transcript
-  pwsh -File ~/.claude/was-lanes.ps1 -Model opus -Only planner   # model for the lanes opened (default: "_models" in
+  pwsh -File ~/.claude/wat-lanes.ps1 -List                 # print lane -> session id, open nothing
+  pwsh -File ~/.claude/wat-lanes.ps1 -List -All            # every registered project: lanes, running or not, repo
+  pwsh -File ~/.claude/wat-lanes.ps1 -DryRun               # print what would open and the wt.exe command
+  pwsh -File ~/.claude/wat-lanes.ps1 -Fresh -Only owner     # start from brief + handoff instead of resuming the transcript
+  pwsh -File ~/.claude/wat-lanes.ps1 -Model opus -Only planner   # model for the lanes opened (default: "_models" in
                                                            # lanes.json, then ~/.claude/models.json roles, else sonnet;
                                                            # resuming a lane switches it too)
 
@@ -61,7 +61,7 @@ function Test-IdRunning($id) { [bool](($running | Where-Object { $_ -match [rege
 
 if ($List -and $All) {
     $reg = Read-Registry
-    if (-not $reg.Count) { "no projects in $Registry yet (run was-lanes in each project once)"; return }
+    if (-not $reg.Count) { "no projects in $Registry yet (run wat-lanes in each project once)"; return }
     foreach ($p in $reg.Keys) {
         "$p  $($reg[$p].repo)"
         $reg[$p].lanes.PSObject.Properties | ForEach-Object { '  {0,-28} {1}' -f $_.Value, $(if (Test-NameRunning $_.Value) { 'running' } else { '-' }) }
@@ -221,7 +221,7 @@ foreach ($code in $want) {
     $start = if ($s) { @('--resume', $s.Id) } else { @($first) }
     if ($s -and $restart -contains $name) {
         # No ";" here either (wt.exe). Sent as the resumed session's first prompt.
-        $start += "was-lanes -Relayout just closed and reopened this session, which stopped the background commands you had running (watches, waits, monitors). Detached processes started outside this session were not affected. Check what is still running, restart only the watches you need per your brief and handoff, never start a second copy of a job that is still running, then continue."
+        $start += "wat-lanes -Relayout just closed and reopened this session, which stopped the background commands you had running (watches, waits, monitors). Detached processes started outside this session were not affected. Check what is still running, restart only the watches you need per your brief and handoff, never start a second copy of a job that is still running, then continue."
     }
     $panes += , (@('--title', $name, '--suppressApplicationTitle', '-d', $Repo, $Claude) + $start + @('--name', $name, '--remote-control', $name, '--model', (Get-LaneModel $code), '--no-chrome'))
 }
@@ -241,7 +241,7 @@ try {
     $trusted = [bool](@($cj.projects.Keys) | Where-Object { $key = $_; $cand | Where-Object { $key -ceq $_ } } | Where-Object { $cj.projects[$_].hasTrustDialogAccepted } | Select-Object -First 1)
 } catch { }
 if (-not $trusted -and -not $DryRun) {
-    throw "Claude Code does not trust '$Repo' yet, so every lane would stop at the trust screen. Once, in a terminal: cd to it or a parent (e.g. D:\Projects); claude   -> answer 'Yes, I trust this folder', type /exit, then run was-lanes again."
+    throw "Claude Code does not trust '$Repo' yet, so every lane would stop at the trust screen. Once, in a terminal: cd to it or a parent (e.g. D:\Projects); claude   -> answer 'Yes, I trust this folder', type /exit, then run wat-lanes again."
 }
 if (-not $trusted) { Write-Warning "'$Repo' is not trusted yet: a real launch would refuse (see the message without -DryRun)" }
 

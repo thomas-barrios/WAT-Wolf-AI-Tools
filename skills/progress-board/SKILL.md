@@ -12,7 +12,7 @@ The page never changes on a refresh; only the three files do.
 
 ## Local view (this PC, no tokens, no server)
 
-`pwsh -File ~/.claude/progress-page.ps1 -Install` registers task `WAS-Progress-Page`: every 2 min `hooks/progress-page.js` writes ONE self-contained file, `~/.claude/state/progress.html` (v2 board: needs, blockers, roadmap, project tabs; data baked in). Open it from disk; it reloads itself every 60 s. Without `-Install` it writes once and opens. `-Uninstall` removes the task.
+`pwsh -File ~/.claude/progress-page.ps1 -Install` registers task `WAT-Progress-Page`: every 2 min `hooks/progress-page.js` writes ONE self-contained file, `~/.claude/state/progress.html` (v2 board: needs, blockers, roadmap, project tabs; data baked in). Open it from disk; it reloads itself every 60 s. Without `-Install` it writes once and opens. `-Uninstall` removes the task.
 
 Optional live server (old way): `pwsh -File ~/.claude/progress-serve.ps1` starts `hooks/progress-serve.js` detached (log `~/.claude/state/progress-serve.log`): http://127.0.0.1:7788, same tabs, read live through `collect()` of `progress-snapshot.js`, page polls every 5 s. `-Stop` stops it; running it twice is safe. The artifact below is the remote copy.
 
@@ -31,11 +31,11 @@ Never touch `files/index.html`, `dash/*` or other datasets during a refresh.
 
 ## Schedule
 
-In a long-lived session of the WAS project (e.g. `WAS-owner-<Name>`): `/loop 30m /progress-board`. A cron dies with its session; restart it after a resume.
+In a long-lived session of the WAT project (e.g. `WAT-owner-<Name>`): `/loop 30m /progress-board`. A cron dies with its session; restart it after a resume.
 
 ## Add or remove a project
 
-Edit `progress-projects.json` in the WAS repo (`{code, name, dir}`, `dir` under `root` or absolute), sync, then run a refresh. Codes match `lanes.json` `_project` / the `PRJ` prefix. Order in the file = order on the page.
+Edit `progress-projects.json` in the WAT repo (`{code, name, dir}`, `dir` under `root` or absolute), sync, then run a refresh. Codes match `lanes.json` `_project` / the `PRJ` prefix. Order in the file = order on the page.
 
 What the script reads per repo (all optional; a repo with none of them shows git activity only):
 - `.planning/STATE.md` frontmatter: milestone, current phase, status, `stopped_at`, `progress.completed_plans/total_plans` (→ %).

@@ -1,11 +1,11 @@
 ---
-name: was-init
-description: Install the WAS per-project tooling in the current repo (session export, lanes, doc versions, run-watch guards, context-slim, project CLAUDE.md section). Use when the user says /was-init, "install WAS tooling", "set up this repo with WAS", or starts a new project repo.
+name: wat-init
+description: Install the WAT per-project tooling in the current repo (session export, lanes, doc versions, run-watch guards, context-slim, project CLAUDE.md section). Use when the user says /wat-init, "install WAT tooling", "set up this repo with WAT", or starts a new project repo.
 ---
 
-# WAS init
+# WAT init
 
-Global WAS (agents, hooks, skills, `~/.claude/CLAUDE.md`) already applies to every repo. This skill turns on the opt-in, per-project parts. Run it from the repo root. Never overwrite an existing file: merge into it, or report it and skip.
+Global WAT (agents, hooks, skills, `~/.claude/CLAUDE.md`) already applies to every repo. This skill turns on the opt-in, per-project parts. Run it from the repo root. Never overwrite an existing file: merge into it, or report it and skip.
 
 ## 1. Look first
 
@@ -17,7 +17,7 @@ Global WAS (agents, hooks, skills, `~/.claude/CLAUDE.md`) already applies to eve
 | File | Content |
 |---|---|
 | `data/sessions/.redact` | Empty. Turns on session export (global Stop hook). If `.gitignore` ignores `data/`, add `!data/sessions/` or tell the user transcripts stay local. |
-| `.claude/lanes.json` | `{ "_project": "<PRJ>", "supervisor": "Sofia", "owner": "Anny", "monitor": "Nina", "tester": "Tania", "cc": "Clara" }`. `<PRJ>`: short code unique on the machine (check `pwsh -File ~/.claude/was-lanes.ps1 -List -All`), default the repo folder name up to its first `-`. Names must be unique within the project; sessions run as `<PRJ>-<code>-<Name>`. |
+| `.claude/lanes.json` | `{ "_project": "<PRJ>", "supervisor": "Sofia", "owner": "Anny", "monitor": "Nina", "tester": "Tania", "cc": "Clara" }`. `<PRJ>`: short code unique on the machine (check `pwsh -File ~/.claude/wat-lanes.ps1 -List -All`), default the repo folder name up to its first `-`. Names must be unique within the project; sessions run as `<PRJ>-<code>-<Name>`. |
 | `.claude/run-watch.json` | `guards`: `changed` globs for secrets, media, DBs and data/output folders taken from this repo's `.gitignore`; `protected`: paths the plan says never to touch; `testPaths`: the repo's test folder. Format: header of `~/.claude/hooks/run-watch.js`. |
 | `.claude/context-slim.json` | `{ "files": [["<plan or architecture doc>", <bytes>]] }` for every doc read each session besides CLAUDE.md / STATE / ROADMAP. Skip it if there is none. |
 | `CLAUDE.md` section | Bullets below. Create the file if it is missing (title plus a one-line pointer to the plan). Keep it under 10 KB. |
@@ -27,7 +27,7 @@ Global WAS (agents, hooks, skills, `~/.claude/CLAUDE.md`) already applies to eve
 ```
 *   **Document versions**: before editing any project doc, run the `doc-versions` skill (archive to `<folder>/revised/<name>-vNN.md`, version-free live name, `## Document versions` table last). Exempt: `data/sessions/`, code, logs<, GSD-managed .planning files>. Never read `revised/` unless asked to restore.
 *   **Session export**: on (`data/sessions/`). <If auto-pushed: never paste tokens or cookies into a session; transcripts are committed and pushed by <sync script>.>
-*   **Lanes**: `.claude/lanes.json`; start with `pwsh -File ~/.claude/was-lanes.ps1`. Briefs in `.planning/prompts/<code>-<Name>-brief.md` (from `~/.claude/templates/worker-brief.md`, must pass `node ~/.claude/hooks/brief-lint.js`), handoffs in `.planning/handoff/<code>-<Name>.md`.
+*   **Lanes**: `.claude/lanes.json`; start with `pwsh -File ~/.claude/wat-lanes.ps1`. Briefs in `.planning/prompts/<code>-<Name>-brief.md` (from `~/.claude/templates/worker-brief.md`, must pass `node ~/.claude/hooks/brief-lint.js`), handoffs in `.planning/handoff/<code>-<Name>.md`.
 *   **Supervised runs**: guards in `.claude/run-watch.json`. <Project hard rules: off-limits repos, GPU / port / paid-job limits.>
 *   **Long runs** (> ~10 min): detached with `Start-Process`, log to <log folder>.
 ```
@@ -51,7 +51,7 @@ Do not create `.planning/prompts/` or `.planning/handoff/` files; they come with
 
   `Status` is `todo`, `doing`, `blocked` or `done <YYYY-MM-DD> <commit>`. Rows with an empty `#` are sub-rows, not steps. Optional: `NOTES.md` for findings (or the `write-analysis` skill), and a short `- [ ]` next-actions list under the current step for small items between runs. No project `CLAUDE.md` line is needed: the rule (re-read the plan, update Status when "Done when" passes) is in the global `~/.claude/CLAUDE.md` § Plans.
 
-Then add the project to `progress-projects.json` in the WAS repo (`{code, name, dir}`) so it shows on the progress board.
+Then add the project to `progress-projects.json` in the WAT repo (`{code, name, dir}`) so it shows on the progress board.
 
 ## 3. Check and report
 

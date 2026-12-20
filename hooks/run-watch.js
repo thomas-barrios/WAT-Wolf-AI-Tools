@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Deterministic supervisor check for unattended runs: guards, scope, progress line, loop triggers.
-// Costs no tokens; the supervisor only acts on what this prints. Shared WAS copy, generalized from
+// Costs no tokens; the supervisor only acts on what this prints. Shared WAT copy, generalized from
 // SFL-Apex scripts/run-watch.js. Project specifics come from <project>/.claude/run-watch.json (optional).
 //
 //   node ~/.claude/hooks/run-watch.js --base <sha> [--items <items.json>] [--brief <lane brief.md>]

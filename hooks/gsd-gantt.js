@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Shared WAS copy (SFL-Apex version, newest). Run from the project root: node ~/.claude/hooks/gsd-gantt.js [--plain]
+// Shared WAT copy (SFL-Apex version, newest). Run from the project root: node ~/.claude/hooks/gsd-gantt.js [--plain]
 // Wall-clock Gantt of GSD phase progress. gsd-autonomous appends `node ~/.claude/hooks/gsd-gantt.js --plain` output to its final message.
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const git = args => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 });
 
-const ROOT = process.env.CLAUDE_PROJECT_DIR || process.cwd(); // shared WAS copy: run from the project root
+const ROOT = process.env.CLAUDE_PROJECT_DIR || process.cwd(); // shared WAT copy: run from the project root
 const W = 48, SHOW_DONE = 3, SHOW_NEXT = 3, DEF_DP = 15 * 60, CHAIN_GAP = 90 * 60;
 const NOW = process.env.GSD_GANTT_NOW ? Date.parse(process.env.GSD_GANTT_NOW) / 1000 : Date.now() / 1000;
 const STAGES =['D/P', 'exec', 'review', 'fix', 'verify'];

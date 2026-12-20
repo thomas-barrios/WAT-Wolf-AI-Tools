@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Shared WAS copy. Snapshot of every project listed in ~/.claude/progress-projects.json for the central
+// Shared WAT copy. Snapshot of every project listed in ~/.claude/progress-projects.json for the central
 // "Projects Progress" dashboard (skill: progress-board). Reads only: GSD .planning/STATE.md + ROADMAP.md,
 // .planning/phases/, the supervisor board .planning/prompts/SUPERVISOR-STATUS.md, and git. Writes
 // <out>/projects.json, phases.json and board.json ({rows, meta}) for upload as the dashboard's three data files.
@@ -45,7 +45,7 @@ if (require.main === module && argv[0] === '--pushed') {
 }
 
 function loadConfig(file = CONFIG) {
-  if (!file) throw new Error('No progress-projects.json in ~/.claude or the WAS repo');
+  if (!file) throw new Error('No progress-projects.json in ~/.claude or the WAT repo');
   const c = readJson(file, null);
   if (!c || !Array.isArray(c.projects)) throw new Error(`Bad config ${file}`);
   // Machines keep repos in different places (Note5 C:\Projects, DCS4 D:\Projects): first root that exists wins,
@@ -53,6 +53,7 @@ function loadConfig(file = CONFIG) {
   const roots = [c.root, ...(c.roots || []), 'C:\\Projects', 'D:\\Projects'].filter(Boolean);
   c.root = roots.find((r) => fs.existsSync(r)) || c.root;
   for (const p of c.projects) {
+    if (p.dir && /^~[\\/]/.test(p.dir)) p.dir = path.join(os.homedir(), p.dir.slice(2)); // e.g. WAT itself: ~/.claude
     if (!p.dir || path.isAbsolute(p.dir)) continue;
     const hit = roots.flatMap((r) => [p.dir, ...(p.alt || [])].map((d) => path.join(r, d)))
       .find((d) => fs.existsSync(path.join(d, '.git')));
@@ -388,7 +389,7 @@ try { cfg = loadConfig(); } catch (e) { console.error(e.message); process.exit(2
 if (!argv.includes('--no-fetch')) fetchAll(cfg, { sync: true });
 const { projects, phases, board: boardOut, snapshot_at, hash } = collect(cfg);
 const meta = [
-  { label: 'Made by', value: 'node ~/.claude/hooks/progress-snapshot.js (WAS repo hooks/progress-snapshot.js)' },
+  { label: 'Made by', value: 'node ~/.claude/hooks/progress-snapshot.js (WAT repo hooks/progress-snapshot.js)' },
   { label: 'Inputs', value: 'Each repo: .planning/STATE.md, ROADMAP.md, phases/, prompts/SUPERVISOR-STATUS.md, git log/status' },
   { label: 'Snapshot', value: snapshot_at },
 ];

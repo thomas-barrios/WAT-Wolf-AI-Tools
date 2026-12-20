@@ -1,17 +1,17 @@
 # Projects Progress as ONE local HTML file, no server: hooks/progress-page.js writes ~/.claude/state/progress.html
 # (data baked in; the open page reloads itself every 60 s). A scheduled task rewrites the file every few minutes.
 #   pwsh -File ~/.claude/progress-page.ps1              write it now and open it
-#   pwsh -File ~/.claude/progress-page.ps1 -Install     register task "WAS-Progress-Page" (every -Minutes, default 2, + at logon)
+#   pwsh -File ~/.claude/progress-page.ps1 -Install     register task "WAT-Progress-Page" (every -Minutes, default 2, + at logon)
 #   pwsh -File ~/.claude/progress-page.ps1 -Uninstall
 param([switch]$Install, [switch]$Uninstall, [int]$Minutes = 2, [switch]$NoOpen)
 $root = Join-Path $env:USERPROFILE '.claude'
 $js = Join-Path $root 'hooks\progress-page.js'
 $out = Join-Path $root 'state\progress.html'
 $log = Join-Path $root 'state\progress-page.log'
-$task = 'WAS-Progress-Page'
+$task = 'WAT-Progress-Page'
 
 if ($Uninstall) { Unregister-ScheduledTask -TaskName $task -Confirm:$false -ErrorAction SilentlyContinue; "removed $task"; return }
-if (-not (Test-Path $js)) { Write-Error "$js not found (run was-sync)"; exit 1 }
+if (-not (Test-Path $js)) { Write-Error "$js not found (run wat-sync)"; exit 1 }
 $node = (Get-Command node -ErrorAction Stop).Source
 
 if ($Install) {

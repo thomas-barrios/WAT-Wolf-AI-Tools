@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Launch gate for an unattended / supervised run (shared WAS; generalized from SFL-Apex scripts/brief-lint.js
+// Launch gate for an unattended / supervised run (shared WAT; generalized from SFL-Apex scripts/brief-lint.js
 // plus ECC loop-design-check). The supervisor runs it before its first check; exit 1 = do not start.
 //
 //   node ~/.claude/hooks/brief-lint.js <worker brief.md> [<supervisor prompt.md> ...] [--phase <phase dir>]

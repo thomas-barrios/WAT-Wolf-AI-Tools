@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Shared WAS copy. OPTIONAL: the default local view is the single file from progress-page.js (no server).
+// Shared WAT copy. OPTIONAL: the default local view is the single file from progress-page.js (no server).
 // Live view of the Projects Progress board: http://127.0.0.1:7788 on this PC, http://<this PC>:7788 on the LAN (no passcode;
 // see LAN access below). The only view where "Needs you" can be answered.
 // Same data as the artifact (progress-snapshot.js collect()), read live; the page polls every 5 s. No model, no upload.

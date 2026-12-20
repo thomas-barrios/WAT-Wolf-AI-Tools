@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Shared WAS copy. Wakes a session when the user answers on the progress board.
+// Shared WAT copy. Wakes a session when the user answers on the progress board.
 // Prints one line per NEW line in <project>/.planning/prompts/USER-ANSWERS.md (written by progress-serve.js
 // when the user clicks an option, a to-do action or types an answer), then keeps watching. Meant for the Monitor tool:
 //   Monitor({ command: 'node ~/.claude/hooks/answers-watch.js', description: 'progress-board answers', timeout_ms: 1800000 })

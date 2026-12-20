@@ -1,5 +1,5 @@
 // Size of files read every session or every GSD command. >limit = slim it. Run from the project root.
-// Shared WAS copy (from SFL-Apex / GTM). Project extras: .claude/context-slim.json
+// Shared WAT copy (from SFL-Apex / GTM). Project extras: .claude/context-slim.json
 //   { "files": [[".planning/DOMAIN-RULES.md", 4000], ["ARCHITECTURE.md", 20000]] }   (same path = override limit)
 const fs = require('fs'), os = require('os'), path = require('path');
 const root = process.env.CLAUDE_PROJECT_DIR || process.cwd();
